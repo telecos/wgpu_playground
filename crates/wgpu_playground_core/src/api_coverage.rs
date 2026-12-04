@@ -128,7 +128,7 @@ impl CoverageData {
         Self {
             calls: HashSet::new(),
             session_name: Some(name.into()),
-            start_time: Some(chrono::Utc::now().to_rfc3339()),
+            start_time: Some(jiff::Timestamp::now().to_string()),
         }
     }
 
@@ -432,6 +432,7 @@ mod tests {
         let data = CoverageData::with_session_name("test_session");
         assert_eq!(data.session_name, Some("test_session".to_string()));
         assert!(data.start_time.is_some());
+        assert!(data.start_time.unwrap().parse::<jiff::Timestamp>().is_ok());
     }
 
     #[test]

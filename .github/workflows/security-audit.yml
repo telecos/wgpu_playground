@@ -28,7 +28,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Run cargo audit for pull requests
+        if: github.event_name == 'pull_request'
+        run: |
+          cargo install cargo-audit --version 0.23.0 --locked
+          cargo audit --file Cargo.lock
+
       - name: Run cargo audit
+        if: github.event_name != 'pull_request'
         uses: rustsec/audit-check@v2.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}

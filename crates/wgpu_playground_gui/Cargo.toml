@@ -27,7 +27,7 @@ egui-winit = { version = "0.38", default-features = false, features = ["clipboar
 
 # Native-only dependencies
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-egui-wgpu = "0.37"
+egui-wgpu = "0.38"
 
 # WASM dependencies
 [target.'cfg(target_arch = "wasm32")'.dependencies]

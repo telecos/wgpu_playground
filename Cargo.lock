@@ -727,25 +727,6 @@ dependencies = [
 
 [[package]]
 name = "egui"
-version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bec9144f49b7a28b5f395d3147e325b4fe3e77ba686eac11d1bdf0a7da3f375f"
-dependencies = [
- "accesskit",
- "ahash",
- "bitflags 2.13.0",
- "emath 0.37.0",
- "epaint 0.37.0",
- "itertools 0.15.0",
- "log",
- "nohash-hasher",
- "profiling",
- "smallvec",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "egui"
 version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e31ec8afef9124ff0d878187fc02023e61af8823e328bbefd4a4c2b112ca438b"
@@ -790,7 +771,7 @@ dependencies = [
  "arboard",
  "block2 0.6.2",
  "bytemuck",
- "egui 0.38.0",
+ "egui",
  "log",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
@@ -807,13 +788,13 @@ dependencies = [
 
 [[package]]
 name = "egui_plot"
-version = "0.38.0"
+version = "0.39.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c34f8fe086d7e69ce558dcc85f7c7be593092525d01cb30caa560044bc2bbaa"
+checksum = "dfd476159949f36461b3dd761c0c290413f9b13027c2f342e133eb6c64016c8f"
 dependencies = [
  "ahash",
- "egui 0.37.0",
- "emath 0.37.0",
+ "egui",
+ "emath 0.38.0",
  "nohash-hasher",
 ]
 
@@ -3958,7 +3939,7 @@ dependencies = [
  "cc",
  "console_error_panic_hook",
  "criterion",
- "egui 0.38.0",
+ "egui",
  "egui-wgpu",
  "egui_plot",
  "env_logger",
@@ -4008,7 +3989,7 @@ version = "0.1.0"
 dependencies = [
  "bytemuck",
  "console_error_panic_hook",
- "egui 0.38.0",
+ "egui",
  "egui-wgpu",
  "egui-winit",
  "env_logger",

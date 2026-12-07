@@ -3958,7 +3958,7 @@ dependencies = [
  "cc",
  "console_error_panic_hook",
  "criterion",
- "egui 0.37.0",
+ "egui 0.38.0",
  "egui-wgpu",
  "egui_plot",
  "env_logger",
@@ -4008,7 +4008,7 @@ version = "0.1.0"
 dependencies = [
  "bytemuck",
  "console_error_panic_hook",
- "egui 0.37.0",
+ "egui 0.38.0",
  "egui-wgpu",
  "egui-winit",
  "env_logger",

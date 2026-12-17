@@ -171,15 +171,9 @@ impl TextureInspector {
         }
 
         // Ensure we have the right number of pixels
-        while pixels.len() < width * height {
-            pixels.push(egui::Color32::BLACK);
-        }
+        pixels.resize(width * height, egui::Color32::BLACK);
 
-        egui::ColorImage {
-            size: [width, height],
-            source_size: egui::vec2(width as f32, height as f32),
-            pixels,
-        }
+        egui::ColorImage::new([width, height], pixels)
     }
 
     /// Render the texture inspector UI
@@ -348,7 +342,23 @@ mod tests {
         let inspector = TextureInspector::new();
         let texture = create_test_texture();
         let color_image = inspector.create_color_image(&texture);
-        assert_eq!(color_image.size, [2, 2]);
-        assert_eq!(color_image.pixels.len(), 4);
+        assert_eq!(color_image.resolution(), [2, 2]);
+        assert_eq!(color_image.pixels().len(), 4);
+        assert_eq!(color_image.pixels()[0], egui::Color32::RED);
+    }
+
+    #[test]
+    fn test_create_color_image_with_incomplete_or_excess_data() {
+        let inspector = TextureInspector::new();
+        let mut texture = create_test_texture();
+        texture.data.truncate(5);
+        let color_image = inspector.create_color_image(&texture);
+        assert_eq!(color_image.pixels()[0], egui::Color32::RED);
+        assert_eq!(&color_image.pixels()[1..], &[egui::Color32::BLACK; 3]);
+
+        texture.data = vec![255; 20];
+        let color_image = inspector.create_color_image(&texture);
+        assert_eq!(color_image.resolution(), [2, 2]);
+        assert_eq!(color_image.pixels(), &[egui::Color32::WHITE; 4]);
     }
 }
